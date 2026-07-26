@@ -155,8 +155,8 @@ flowchart TB
     subgraph API["🔌  Route Handlers  ·  /src/app/api"]
         RC["/cases"]
         RD["/cases/:id/documents"]
-        RA["/cases/:id/{chat,timeline,research,drafts}"]
-        RM["/mock-hearing/:id/{messages,suggest,end}"]
+        RA["/cases/:id/ ...<br/>chat · timeline<br/>research · drafts"]
+        RM["/mock-hearing/:id/ ...<br/>messages · suggest · end"]
     end
 
     subgraph Pipeline["📄  Ingest  ·  zero AI calls"]
@@ -270,12 +270,12 @@ erDiagram
         text title
         text court
         text case_type
-        text status "active | solved"
+        text status "active or solved"
         text next_hearing_at
     }
     DOCUMENTS {
         text id PK
-        text status "uploaded|parsing|parsed|error"
+        text status "uploaded to parsed to error"
         int page_count
         int low_confidence_pages
         text content_hash "SHA-256"
